@@ -1,0 +1,24 @@
+{
+  "name": "乗換通知",
+  "short_name": "乗換通知",
+  "description": "電車の乗り換え時間をお知らせするWebアプリ",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1a56db",
+  "theme_color": "#1a56db",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

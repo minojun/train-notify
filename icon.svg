@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Background -->
+  <rect width="512" height="512" rx="100" fill="#1a56db"/>
+  <!-- Train body -->
+  <rect x="112" y="130" width="288" height="210" rx="36" fill="white"/>
+  <!-- Windows -->
+  <rect x="148" y="178" width="88" height="72" rx="16" fill="#1a56db"/>
+  <rect x="276" y="178" width="88" height="72" rx="16" fill="#1a56db"/>
+  <!-- Yellow stripe -->
+  <rect x="112" y="310" width="288" height="30" fill="#f59e0b"/>
+  <!-- Wheels -->
+  <circle cx="168" cy="390" r="38" fill="white"/>
+  <circle cx="168" cy="390" r="18" fill="#1a56db"/>
+  <circle cx="344" cy="390" r="38" fill="white"/>
+  <circle cx="344" cy="390" r="18" fill="#1a56db"/>
+  <!-- Rail -->
+  <rect x="60" y="416" width="392" height="14" rx="7" fill="rgba(255,255,255,0.35)"/>
+</svg>

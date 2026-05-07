@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="乗換通知">
+  <meta name="theme-color" content="#1a56db">
+  <title>乗換通知</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/icon.svg">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-title">
+        <svg class="header-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="3" width="16" height="14" rx="3" stroke="white" stroke-width="2" fill="none"/>
+          <rect x="7" y="7" width="4" height="3" rx="1" fill="white"/>
+          <rect x="13" y="7" width="4" height="3" rx="1" fill="white"/>
+          <rect x="4" y="13" width="16" height="2" fill="#f59e0b"/>
+          <circle cx="8" cy="19" r="2" fill="white"/>
+          <circle cx="16" cy="19" r="2" fill="white"/>
+          <line x1="10" y1="19" x2="14" y2="19" stroke="white" stroke-width="1.5"/>
+        </svg>
+        <h1>乗換通知</h1>
+      </div>
+      <div id="notif-banner" class="notif-banner" style="display:none"></div>
+    </header>
+
+    <main class="main">
+      <!-- 次の通知カウントダウン -->
+      <div id="countdown-card" class="countdown-card" style="display:none">
+        <div class="countdown-label">次の通知まで</div>
+        <div id="countdown-time" class="countdown-time">--:--</div>
+        <div id="countdown-name" class="countdown-name"></div>
+      </div>
+
+      <!-- 追加フォーム -->
+      <section class="card add-form">
+        <h2 class="section-title">通知を追加</h2>
+        <div class="form-group">
+          <label for="notif-label">ラベル</label>
+          <input type="text" id="notif-label" placeholder="例：渋谷で乗り換え" maxlength="30" autocomplete="off">
+        </div>
+        <div class="form-row">
+          <div class="form-group flex-1">
+            <label for="notif-time">通知時刻</label>
+            <input type="time" id="notif-time">
+          </div>
+          <div class="form-group">
+            <label class="toggle-label">
+              <span>毎日</span>
+              <div class="toggle-wrap">
+                <input type="checkbox" id="notif-repeat" class="toggle-input">
+                <span class="toggle-slider"></span>
+              </div>
+            </label>
+          </div>
+        </div>
+        <button id="add-btn" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" width="18" height="18"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+          追加する
+        </button>
+        <button id="test-btn" class="btn btn-secondary">テスト通知を送る</button>
+      </section>
+
+      <!-- 通知リスト -->
+      <section class="list-section">
+        <h2 class="section-title">予定された通知</h2>
+        <div id="notif-list" class="notif-list"></div>
+        <p id="empty-msg" class="empty-msg">まだ通知はありません</p>
+      </section>
+    </main>
+
+    <!-- iOS向けインストール案内 -->
+    <div id="install-banner" class="install-banner" style="display:none">
+      <div class="install-text">
+        <strong>ホーム画面に追加</strong>すると通知が使えます<br>
+        Safari の <span class="share-icon">⎋</span> →「ホーム画面に追加」
+      </div>
+      <button id="install-close" class="install-close">✕</button>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
